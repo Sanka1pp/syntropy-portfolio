@@ -1,4 +1,4 @@
-# astro-structural
+# Syntropy Security
 
 An open-source [Astro](https://astro.build) personal website and engineering log template inspired by Wim Crouwel and Dutch structural functionalism.
 
