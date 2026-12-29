@@ -37,6 +37,14 @@ const years = traceWindow();
   {ABOUT.homeStatement && (
     <Section label="about" statement>
       {ABOUT.homeStatement}
+      <div class="sp-cta-row">
+        <a class="sp-cta sp-cta--primary" href={`mailto:${SITE.email}?subject=Syntropy%20Security%20%E2%80%94%20Scoping%20Inquiry`}>
+          Request Scoping / Direct Email →
+        </a>
+        <a class="sp-cta" href="/docs/sample-vapt-report">
+          Read Sample VAPT Report →
+        </a>
+      </div>
       <ArrowLink slot="foot" href="/about">
         more about me
       </ArrowLink>
@@ -46,30 +54,67 @@ const years = traceWindow();
   <Section label="proof" layout="full">
     <div class="sp-proof">
       <a class="sp-card" href="/docs/cve-research-advisories">
-        <span class="sp-kicker">vulnerability research</span>
+        <span class="sp-kicker">Vulnerability Research</span>
         <strong class="sp-metric">10 CVEs</strong>
         <span class="sp-sub">3 published · 7 MITRE submitted · Packet Storm &amp; GitHub PoCs</span>
       </a>
-      <a class="sp-card" href="/trace">
-        <span class="sp-kicker">certifications</span>
+      <a class="sp-card" href="#credentials">
+        <span class="sp-kicker">Certifications</span>
         <strong class="sp-metric">PNPT · CPTS</strong>
-        <span class="sp-sub">PNPT certified (TCM) · Actively pursuing HTB CPTS</span>
+        <span class="sp-sub">PNPT Certified (TCM) · Actively pursuing HTB CPTS</span>
       </a>
       <a class="sp-card" href="/docs/writeups-and-field-manual">
-        <span class="sp-kicker">published writeups</span>
+        <span class="sp-kicker">Published Writeups</span>
         <strong class="sp-metric">35+ Labs</strong>
         <span class="sp-sub">20 HackSmarter · 15 HTB writeups · 5 HTB Fortresses</span>
       </a>
       <a class="sp-card" href="https://syntropy-security.gitbook.io/syntropy-security-docs" target="_blank" rel="noopener noreferrer">
-        <span class="sp-kicker">public knowledge base</span>
+        <span class="sp-kicker">Public Knowledge Base</span>
         <strong class="sp-metric">GitBook ↗</strong>
         <span class="sp-sub">Syntropy Field Manual · AD, Web &amp; PrivEsc playbooks</span>
       </a>
     </div>
   </Section>
 
+  <Section label="credentials" layout="full">
+    <div id="credentials" class="sp-creds">
+      <div class="sp-cred-box">
+        <span class="sp-kicker">Offensive Certifications</span>
+        <ul class="sp-cred-list">
+          <li><strong>PNPT — Practical Network Penetration Tester</strong> (TCM Security · Certified)</li>
+          <li><strong>HTB CPTS — Certified Penetration Testing Specialist</strong> (In Progress)</li>
+          <li><strong>TCM Offensive Track</strong> — Practical Ethical Hacking, External Pentest Playbook, OSINT</li>
+        </ul>
+      </div>
+      <div class="sp-cred-box">
+        <span class="sp-kicker">Platforms &amp; Published Proof</span>
+        <ul class="sp-cred-list">
+          <li><strong>HackSmarter</strong> — 20 published offensive walkthroughs</li>
+          <li><strong>Hack The Box</strong> — 15 published writeups, 5 Fortresses (AWS, Jet, Akerva, Context, Faraday), 40+ machines</li>
+          <li><strong>Syntropy Field Manual</strong> — Public AD, Web, and PrivEsc playbooks on GitBook</li>
+        </ul>
+      </div>
+      <div class="sp-cred-box">
+        <span class="sp-kicker">CVE Research &amp; Advisories</span>
+        <ul class="sp-cred-list">
+          <li><strong>10 Assigned MITRE CVEs</strong> — SQLi to RCE, race conditions, integer overflow, IDOR, CSRF, RBAC bypass, stored XSS</li>
+          <li><strong>Public Advisories</strong> — Packet Storm Security (#213711, #213712) &amp; reproducible GitHub PoCs</li>
+          <li><strong>Live API Feed</strong> — Machine-readable CVE list at <code>/api/cves</code></li>
+        </ul>
+      </div>
+      <div class="sp-cred-box">
+        <span class="sp-kicker">Defensive &amp; DFIR Depth</span>
+        <ul class="sp-cred-list">
+          <li><strong>LetsDefend</strong> — Completed DFIR, Malware Analysis &amp; SOC Analyst paths (50+ badges)</li>
+          <li><strong>Blue Cape Security</strong> — Practical Windows Forensics</li>
+          <li><strong>Security Blue Team</strong> — Digital Forensics, Vulnerability Management, OSINT</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
   {latest.length > 0 && (
-    <Section label="docs" layout="full">
+    <Section label="reports &amp; work" layout="full">
       <ArrowLink slot="action" href="/docs">
         all docs
       </ArrowLink>
@@ -91,6 +136,38 @@ const years = traceWindow();
 </Layout>
 
 <style>
+  .sp-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .sp-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.22));
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .sp-cta:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .sp-cta--primary {
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+
+  .sp-cta--primary:hover {
+    background-color: rgba(34, 197, 94, 0.12);
+  }
+
   .sp-proof {
     grid-column: 1 / -1;
     display: grid;
@@ -118,6 +195,39 @@ const years = traceWindow();
     background-color: rgba(255, 255, 255, 0.03);
   }
 
+  .sp-creds {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+  }
+
+  .sp-cred-box {
+    padding: 1.5rem 1.35rem;
+    border-right: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+  }
+
+  .sp-cred-box:nth-child(2n) {
+    border-right: none;
+  }
+
+  .sp-cred-box:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .sp-cred-list {
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.88;
+  }
+
   .sp-kicker {
     font-size: 0.72rem;
     letter-spacing: 0.06em;
@@ -142,7 +252,12 @@ const years = traceWindow();
     .sp-proof {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .sp-card {
+    .sp-creds {
+      grid-template-columns: 1fr;
+    }
+    .sp-card,
+    .sp-cred-box {
+      border-right: none;
       border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
     }
   }
@@ -150,9 +265,6 @@ const years = traceWindow();
   @media (max-width: 560px) {
     .sp-proof {
       grid-template-columns: 1fr;
-    }
-    .sp-card {
-      border-right: none;
     }
   }
 </style>

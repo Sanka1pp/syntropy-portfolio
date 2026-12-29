@@ -1,7 +1,7 @@
 ---
 import type { TraceWindow } from '@lib/trace';
 
-/** The year labels over the lanes, one per content column. */
+/** The year labels over the lanes, distributed evenly across the chart width. */
 interface Props {
   years: TraceWindow;
 }
@@ -10,7 +10,7 @@ const { years } = Astro.props;
 const labels = Array.from({ length: years.to - years.from }, (_, i) => years.from + i);
 ---
 
-<div class="ag-trace__years">
+<div class="ag-trace__years" style={`grid-template-columns: repeat(${labels.length}, minmax(0, 1fr));`}>
   {labels.map((year) => (
     <span>{year}</span>
   ))}
