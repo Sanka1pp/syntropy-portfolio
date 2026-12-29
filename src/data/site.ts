@@ -1,9 +1,6 @@
 export interface SocialLink {
-  /** Lowercase label shown in the footer and /about links list (e.g. 'github', 'linkedin', 'x'). */
   label: string;
-  /** Display handle or path shown in the /about elsewhere table (e.g. 'your-handle', 'in/your-handle'). */
   value: string;
-  /** Full URL to the profile. */
   url: string;
 }
 
@@ -14,47 +11,40 @@ export interface NavItem {
 
 export interface SiteConfig {
   lang: string;
-  /** Lowercase name used in the home hero, subpage meta bar, page titles, and RSS feed. */
   name: string;
-  /** Title-case name used in <meta name="author"> and schema.org Person metadata. */
   fullName: string;
-  /** Lowercase role shown in the home page meta bar and home <title>. */
   role: string;
-  /** Optional title-case role for schema.org Person.jobTitle. Leave empty to omit. */
   jobTitle?: string;
-  /** Optional organization name for schema.org Person.worksFor. Leave empty to omit. */
   company?: string;
   tagline: string;
   description: string;
-  /** Optional contact email; set to '' or omit to hide from footer and /about. */
   email?: string;
-  /** Optional GitHub usernames queried at build time (requires GITHUB_TOKEN) for the home commit field. */
   githubUsers: readonly string[];
-  /** Show a deterministic sample commit field when githubUsers is empty. Omit or set to false to hide. */
   sampleCommits?: boolean;
-  /** Social profiles rendered in the footer, /about elsewhere list, and schema.org sameAs. */
   socials: readonly SocialLink[];
   nav: readonly NavItem[];
 }
 
-/** The docs in one line: used as the description of /docs and the second sentence of the site's. */
-const tagline = 'Post-mortems, decision records and technical notes on a twelve-column grid.';
+const tagline =
+  'Manual web, API, and Active Directory penetration testing. CVE advisories and attack-path post-mortems.';
 
 export const SITE: SiteConfig = {
   lang: 'en',
-  name: 'your name',
-  fullName: 'Your Name',
-  role: 'software engineer · systems',
-  jobTitle: 'Software Engineer',
-  company: 'Acme Systems',
+  name: 'syntropy security',
+  fullName: 'Sankalp Devidas Hanwate',
+  role: 'pnpt · offensive security · web, api & active directory',
+  jobTitle: 'Independent Penetration Tester & Security Researcher (PNPT)',
+  company: 'Syntropy Security',
   tagline,
-  description: `Personal website of Your Name, software engineer. ${tagline}`,
-  email: 'hello@example.com',
+  description: `Syntropy Security — independent offensive security practice of Sankalp Devidas Hanwate (PNPT). ${tagline}`,
+  email: 'sankalpsmailid@gmail.com',
   githubUsers: [],
-  sampleCommits: true,
+  sampleCommits: false,
   socials: [
-    { label: 'github', value: 'your-handle', url: 'https://github.com/your-handle' },
-    { label: 'linkedin', value: 'in/your-handle', url: 'https://linkedin.com/in/your-handle' }
+    { label: 'github', value: 'Sanka1pp', url: 'https://github.com/Sanka1pp' },
+    { label: 'hack the box', value: '54nK4lP3x3', url: 'https://app.hackthebox.com/public/users/1630957' },
+    { label: 'hacksmarter', value: '20 writeups', url: 'https://www.hacksmarter.org/learners/33b864b2-b818-4abf-9e26-fd5107736dae' },
+    { label: 'letsdefend', value: '54nK4lP3x3', url: 'https://app.letsdefend.io/user/54nK4lP3x3' }
   ],
   nav: [
     { label: 'about', href: '/about' },
