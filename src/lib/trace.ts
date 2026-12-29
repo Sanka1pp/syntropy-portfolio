@@ -35,7 +35,7 @@ export function formatDuration(start: Month, end: Month = thisMonth()): string {
 }
 
 /** One year per content column: lanes sit in --col-content, which is eight columns wide. */
-const WINDOW_YEARS = 8;
+const WINDOW_YEARS = 4;
 
 /** The years every lane is drawn in: `to` is exclusive, so 2019–2027 draws eight columns. */
 export interface TraceWindow {
