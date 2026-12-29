@@ -1,0 +1,71 @@
+---
+kind: pm
+title: Sample VAPT Report — SaaS Ledger & Internal AD
+date: 2026-12-20
+dek: An ungated, sanitized engagement report showing how Syntropy Security documents exploit chains, root causes, and developer-ready fixes.
+trace: syntropy
+facts:
+  scope: "Web API + Active Directory"
+  duration: "5 days + retest"
+  findings: "1 Critical · 1 High"
+  status: "verified fixed"
+timeline:
+  - { time: "Day 1", delta: "+0d", tag: scope, text: "Rules of engagement signed, test accounts provisioned, and attack surface mapped" }
+  - { time: "Day 2", delta: "+1d", tag: finding, text: "Cross-tenant BOLA (IDOR) and transfer race condition confirmed on /api/v2" }
+  - { time: "Day 3", delta: "+2d", tag: critical, text: "Over-permissive AD CS certificate template (ESC1) chained to Domain Admin" }
+  - { time: "Day 5", delta: "+4d", tag: debrief, text: "Executive summary, reproduction proofs, and code-level patches delivered to engineering" }
+  - { time: "Day 14", delta: "+13d", resolved: true, text: "Both findings patched, retested manually, and verified closed" }
+---
+
+import Timeline from '@components/content/Timeline.astro';
+
+## Executive Summary
+
+This sanitized sample reflects the exact reporting standard delivered on Syntropy Security engagements. Rather than dumping automated scanner noise, every finding isolates the root cause, demonstrates real business impact, and gives developers a concrete patch they can ship in one sprint.
+
+| ID | Finding | Severity | CVSS 3.1 | CWE / ATT&CK | Retest |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| F-01 | Cross-tenant IDOR & race condition on transfer API | High | 8.6 | CWE-639 / CWE-362 | Verified Fixed |
+| F-02 | AD CS template misconfiguration (ESC1) to Domain Admin | Critical | 9.1 | CWE-269 / T1649 | Verified Fixed |
+
+## Engagement Timeline
+
+<Timeline events={frontmatter.timeline} />
+
+## F-01: Cross-Tenant IDOR on Account Statement Export (High · 8.6)
+
+- **CVSS 3.1 Vector:** `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N`
+- **Affected Endpoint:** `GET /api/v2/accounts/{accountId}/statement`
+- **Root Cause:** The route handler fetches records strictly by the numeric `accountId` path parameter without validating ownership against the caller's authenticated `tenant_id` claim.
+- **Business Impact:** Any authenticated low-privilege user can iterate sequential IDs and exfiltrate customer statements, tax identifiers, and balances across tenant boundaries.
+
+~~~http
+GET /api/v2/accounts/10482/statement HTTP/1.1
+Host: lab-app.internal
+Authorization: Bearer <tenant_b_jwt>
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"tenant":"org_a","accountId":10482,"balance":"42850.00"}
+~~~
+
+**Recommended Fix:** Enforce tenant scoping directly inside the database query and return `403 Forbidden` when no owned record matches.
+
+~~~diff
+- const acct = await db.query('SELECT * FROM accounts WHERE id = $1', [req.params.accountId]);
++ const acct = await db.query(
++   'SELECT * FROM accounts WHERE id = $1 AND tenant_id = $2',
++   [req.params.accountId, req.user.tenantId]
++ );
++ if (!acct.rows.length) return res.status(403).json({ error: 'Forbidden' });
+~~~
+
+## F-02: AD CS Certificate Template Misconfiguration — ESC1 (Critical · 9.1)
+
+- **CVSS 3.1 Vector:** `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **Affected Component:** Enterprise CA Template `Corp-UserAuth`
+- **Root Cause:** Low-privilege `Domain Users` hold enrollment rights on a template configured with `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` and Client Authentication EKU, with manager approval disabled.
+- **Business Impact:** Any compromised workstation or standard domain account can request a certificate specifying a Domain Admin UPN in the Subject Alternative Name (SAN) and authenticate via PKINIT for full domain takeover.
+
+**Recommended Fix:** Disable `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` on `Corp-UserAuth`, restrict enrollment to a dedicated security group, and require CA Certificate Manager Approval for any high-privilege authentication template.
