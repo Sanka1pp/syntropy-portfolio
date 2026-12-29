@@ -59,9 +59,9 @@ const years = traceWindow();
         <span class="sp-sub">3 published · 7 MITRE submitted · Packet Storm &amp; GitHub PoCs</span>
       </a>
       <a class="sp-card" href="#credentials">
-        <span class="sp-kicker">Certifications</span>
-        <strong class="sp-metric">PNPT · CPTS</strong>
-        <span class="sp-sub">PNPT Certified (TCM) · Actively pursuing HTB CPTS</span>
+        <span class="sp-kicker">Certification</span>
+        <strong class="sp-metric">PNPT</strong>
+        <span class="sp-sub">TCM Security Certified · Actively pursuing HTB CPTS</span>
       </a>
       <a class="sp-card" href="/docs/writeups-and-field-manual">
         <span class="sp-kicker">Published Writeups</span>
@@ -97,9 +97,9 @@ const years = traceWindow();
       <div class="sp-cred-box">
         <span class="sp-kicker">CVE Research &amp; Advisories</span>
         <ul class="sp-cred-list">
-          <li><strong>10 Assigned MITRE CVEs</strong> — SQLi to RCE, race conditions, integer overflow, IDOR, CSRF, RBAC bypass, stored XSS</li>
+          <li><strong>10 MITRE CVEs (3 published · 7 submitted)</strong> — SQLi to RCE, race conditions, integer overflow, IDOR, CSRF, RBAC bypass, stored XSS</li>
           <li><strong>Public Advisories</strong> — Packet Storm Security (#213711, #213712) &amp; reproducible GitHub PoCs</li>
-          <li><strong>Live API Feed</strong> — Machine-readable CVE list at <code>/api/cves</code></li>
+          <li><strong>Live JSON API</strong> — Machine-readable feed at <a class="sp-inline-link" href="/api/cves" target="_blank" rel="noopener noreferrer">/api/cves ↗</a></li>
         </ul>
       </div>
       <div class="sp-cred-box">
@@ -114,7 +114,7 @@ const years = traceWindow();
   </Section>
 
   {latest.length > 0 && (
-    <Section label="reports &amp; work" layout="full">
+    <Section label="reports & work" layout="full">
       <ArrowLink slot="action" href="/docs">
         all docs
       </ArrowLink>
@@ -151,39 +151,45 @@ const years = traceWindow();
     font-weight: 500;
     text-decoration: none;
     color: inherit;
-    border: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.22));
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
     transition: background-color 140ms ease, border-color 140ms ease;
   }
 
   .sp-cta:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: color-mix(in srgb, currentColor 7%, transparent);
   }
 
   .sp-cta--primary {
-    border-color: #22c55e;
-    color: #22c55e;
+    border-color: #16a34a;
+    color: #16a34a;
   }
 
   .sp-cta--primary:hover {
-    background-color: rgba(34, 197, 94, 0.12);
+    background-color: rgba(22, 163, 74, 0.12);
+  }
+
+  .sp-inline-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .sp-proof {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
-    border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
 
   .sp-card {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    padding: 1.5rem 1.25rem;
+    padding: 1.35rem 1.25rem;
     text-decoration: none;
     color: inherit;
-    border-right: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     transition: background-color 140ms ease;
   }
 
@@ -192,21 +198,21 @@ const years = traceWindow();
   }
 
   .sp-card:hover {
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: color-mix(in srgb, currentColor 4%, transparent);
   }
 
   .sp-creds {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
-    border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
 
   .sp-cred-box {
-    padding: 1.5rem 1.35rem;
-    border-right: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
-    border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+    padding: 1.35rem 1.35rem;
+    border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
 
   .sp-cred-box:nth-child(2n) {
@@ -218,11 +224,11 @@ const years = traceWindow();
   }
 
   .sp-cred-list {
-    margin: 0.85rem 0 0;
+    margin: 0.8rem 0 0;
     padding-left: 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.5rem;
     font-size: 0.9rem;
     line-height: 1.5;
     opacity: 0.88;
@@ -232,7 +238,7 @@ const years = traceWindow();
     font-size: 0.72rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    opacity: 0.6;
+    opacity: 0.65;
   }
 
   .sp-metric {
@@ -245,7 +251,7 @@ const years = traceWindow();
   .sp-sub {
     font-size: 0.85rem;
     line-height: 1.45;
-    opacity: 0.78;
+    opacity: 0.8;
   }
 
   @media (max-width: 900px) {
@@ -258,7 +264,7 @@ const years = traceWindow();
     .sp-card,
     .sp-cred-box {
       border-right: none;
-      border-bottom: 1px solid var(--ag-rule, rgba(255, 255, 255, 0.14));
+      border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     }
   }
 

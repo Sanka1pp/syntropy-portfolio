@@ -23,10 +23,10 @@ import Timeline from '@components/content/Timeline.astro';
 
 This sanitized sample reflects the exact reporting standard delivered on Syntropy Security engagements. Rather than dumping automated scanner noise, every finding isolates the root cause, demonstrates real business impact, and gives developers a concrete patch they can ship in one sprint.
 
-| ID | Finding | Severity | CVSS 3.1 | CWE / ATT&CK | Retest |
+| ID | Finding | Severity | CVSS | CWE / ATT&CK | Retest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| F-01 | Cross-tenant IDOR & race condition on transfer API | High | 8.6 | CWE-639 / CWE-362 | Verified Fixed |
-| F-02 | AD CS template misconfiguration (ESC1) to Domain Admin | Critical | 9.1 | CWE-269 / T1649 | Verified Fixed |
+| `F-01` | Cross-tenant IDOR & race condition on transfer API | High | 8.6 | CWE-639 / CWE-362 | Fixed |
+| `F-02` | AD CS template misconfiguration (ESC1) to Domain Admin | Critical | 9.1 | CWE-269 / T1649 | Fixed |
 
 ## Engagement Timeline
 
@@ -53,12 +53,17 @@ Content-Type: application/json
 **Recommended Fix:** Enforce tenant scoping directly inside the database query and return `403 Forbidden` when no owned record matches.
 
 ~~~diff
-- const acct = await db.query('SELECT * FROM accounts WHERE id = $1', [req.params.accountId]);
+- const acct = await db.query(
+-   'SELECT * FROM accounts WHERE id = $1',
+-   [req.params.accountId]
+- );
 + const acct = await db.query(
 +   'SELECT * FROM accounts WHERE id = $1 AND tenant_id = $2',
 +   [req.params.accountId, req.user.tenantId]
 + );
-+ if (!acct.rows.length) return res.status(403).json({ error: 'Forbidden' });
++ if (!acct.rows.length) {
++   return res.status(403).json({ error: 'Forbidden' });
++ }
 ~~~
 
 ## F-02: AD CS Certificate Template Misconfiguration — ESC1 (Critical · 9.1)
@@ -68,4 +73,17 @@ Content-Type: application/json
 - **Root Cause:** Low-privilege `Domain Users` hold enrollment rights on a template configured with `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` and Client Authentication EKU, with manager approval disabled.
 - **Business Impact:** Any compromised workstation or standard domain account can request a certificate specifying a Domain Admin UPN in the Subject Alternative Name (SAN) and authenticate via PKINIT for full domain takeover.
 
+~~~bash
+# Enumerate vulnerable AD CS templates from a standard domain account
+certipy find -u lowpriv@corp.local -p '<redacted>' -dc-ip 10.10.20.10 -vulnerable
+
+# Request certificate impersonating Domain Admin via SAN
+certipy req -u lowpriv@corp.local -p '<redacted>' -ca CORP-CA \
+  -template Corp-UserAuth -upn administrator@corp.local
+~~~
+
 **Recommended Fix:** Disable `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` on `Corp-UserAuth`, restrict enrollment to a dedicated security group, and require CA Certificate Manager Approval for any high-privilege authentication template.
+
+## Next Step
+
+Want this level of manual depth on your web app, API, or Active Directory environment? Review [Core Engagements & Process](/docs/core-engagements-and-process) or email **[sankalpsmailid@gmail.com](mailto:sankalpsmailid@gmail.com?subject=Syntropy%20Security%20%E2%80%94%20Scoping%20Inquiry)** to schedule a direct scoping call.
